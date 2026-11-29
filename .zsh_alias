@@ -34,6 +34,8 @@ alias fitness='cd ~ferranpalmac/fitness'
 alias bc='cd ~ferranpalmac/BCLABS'
 alias factout='cd ~ferranpalmac/BCLABS/factout'
 alias laibel='cd ~ferranpalmac/BCLABS/laibel'
+alias gex='cd ~ferranpalmac/BCLABS/gex'
+alias landing='cd ~ferranpalmac/BCLABS/landing'
 
 alias dssh='cd ~ferranpalmac/.ssh'
 
