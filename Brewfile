@@ -22,6 +22,8 @@ brew "ffmpeg"
 
 brew "typst"
 
+brew "ollama"
+
 brew "colima"
 brew "docker"
 brew "docker-compose"

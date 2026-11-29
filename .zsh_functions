@@ -25,6 +25,19 @@ claude() {
   GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token 2>/dev/null)" command claude "$@"
 }
 
+# The Homebrew formula has no app to start the server, so every ollama command
+# fails until `ollama serve` runs. Start it in the background the first time and
+# leave it running: it unloads models after 5 idle minutes. Stop it with
+# `pkill -f 'ollama serve'`; run `ollama serve` in the foreground to see its logs.
+ollama() {
+  if [[ "$1" != serve ]] && ! command ollama ps &>/dev/null; then
+    command ollama serve &>/dev/null &!
+    # wait until it answers, or the command below fails its own server check
+    repeat 50 { command ollama ps &>/dev/null && break; sleep 0.1 }
+  fi
+  command ollama "$@"
+}
+
 # Outdated Homebrew packages, and packages missing from the Brewfile, as found
 # by the launchd agent (com.ferranpalmac.brew-outdated). Reads its two cache
 # files: no network and no brew call, so new shells stay instant.
