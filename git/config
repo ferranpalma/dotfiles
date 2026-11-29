@@ -12,15 +12,32 @@
 
 [commit]
 	gpgsign = true
+	verbose = true
 
 [tag]
 	gpgsign = true
+	sort = version:refname
+
+[branch]
+	sort = -committerdate
 
 [init]
 	defaultBranch = main
 
 [pull]
-	rebase = false
+	rebase = true
+
+[rebase]
+	autoSquash = true
+	autoStash = true
+	updateRefs = true
+
+[push]
+	autoSetupRemote = true
+	followTags = true
+
+[merge]
+	conflictStyle = zdiff3
 
 [fetch]
 	prune = true
@@ -28,7 +45,11 @@
 [diff]
 	colorMoved = zebra
 	algorithm = histogram
+	mnemonicPrefix = true
 
 [core]
 	editor = nvim
 	pager = less -FR
+
+[alias]
+	tidy = !git fetch -p && git for-each-ref --format '%(refname:short) %(upstream:track)' refs/heads | awk '$2 == \"[gone]\" {print $1}' | grep -vxE 'main|master|develop' | xargs -r git branch -D
