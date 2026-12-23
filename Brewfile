@@ -20,6 +20,8 @@ brew "stripe-cli"
 
 brew "ffmpeg"
 
+brew "poppler"
+
 brew "typst"
 
 brew "ollama"
