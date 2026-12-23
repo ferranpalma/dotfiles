@@ -26,7 +26,7 @@ stylua = "latest"                        # lua formatter
 # basedpyright ships on both npm and PyPI. npm, because node is already a tool
 # here, while the pipx backend would need pipx or uv installed on top.
 "npm:basedpyright" = "latest"            # provides `basedpyright-langserver`
-"ubi:tree-sitter/tree-sitter" = "latest" # nvim-treesitter compiles parsers with it
+"github:tree-sitter/tree-sitter" = "latest" # nvim-treesitter compiles parsers with it
 
 [settings]
 # mise sets RUSTUP_TOOLCHAIN, which rustup ranks above a project's
